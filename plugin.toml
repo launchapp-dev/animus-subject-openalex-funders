@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openalex-funders"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "OpenAlex funders subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openalex-funders"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openalex.funder/list",
+  "openalex.funder/get",
+  "openalex.funder/schema",
+  "health/check",
+]
+subject_kinds = ["openalex.funder"]
+
+[[env]]
+key = "OPENALEX_FUNDER_SEARCH"
+description = "Optional OpenAlex funder search query. Defaults to National Institutes of Health."
+required = false
+
+[[env]]
+key = "OPENALEX_API_URL"
+description = "Optional OpenAlex API base URL. Defaults to https://api.openalex.org."
+required = false
+
+[[env]]
+key = "OPENALEX_FUNDER_FILTER"
+description = "Optional OpenAlex funders filter expression."
+required = false
+
+[[env]]
+key = "OPENALEX_FUNDER_SORT"
+description = "Optional OpenAlex funders sort expression."
+required = false
+
+[[env]]
+key = "OPENALEX_FUNDER_LOCAL_QUERY"
+description = "Optional local text query applied to funders after fetch."
+required = false
+
+[[env]]
+key = "OPENALEX_FUNDER_LIMIT"
+description = "Optional maximum funder count from 1 to 100. Defaults to 25."
+required = false
+
+[[env]]
+key = "OPENALEX_MAILTO"
+description = "Optional contact email sent to OpenAlex polite pool."
+required = false
